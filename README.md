@@ -17,6 +17,7 @@ Designed for mobile-first viewing since most students will access it on their ph
 | File | Purpose |
 |---|---|
 | `index.html` | Main student guide — setup, document structure, analysis formula, submission |
+| `picker.html` | SBA picker — for students starting from scratch: seven guided steps to choose a topic, write the problem statement and aim, type up an outline and share it as a Google Doc |
 | `assets/` | All screenshots and images referenced in the guide |
 
 ---

@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SBA picker</title>
+<meta name="claude:search" content="A student page for choosing a Human and Social Biology SBA topic. Students spin a topic wheel, browse a bank of survey-based research ideas, test whether a topic is workable, turn it into a problem statement and aim, and fill in a group outline, then put it in a Google Doc and share it with their teacher. The page leads students through seven numbered steps, with notebook prompts at each step before they type up the outline at the end, and a section for early finishers explains how to build a Google Form and have it approved before publishing. Bright sea-blue and hibiscus design with a spinning wheel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1b24);--ink:light-dark(#10232c,#e6f0f3);--soft:light-dark(#4a5d66,#a9bcc4);--panel:light-dark(#eef6f8,#122a36);--line:light-dark(#cfe0e6,#24414f);--sea:#0b4f6c;--sea2:light-dark(#0b4f6c,#0e5f80);--hib:#e63946;--sun:#ffb703;--teal:#2a9d8f;--leaf:#6a994e;--plum:#8e5cc2}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2","Nunito Sans",system-ui,sans-serif;line-height:1.05;margin:0 0 .4em}
+h2{font-size:clamp(30px,5vw,44px)}h3{font-size:22px;line-height:1.2}
+p{margin:0 0 .8em;max-width:68ch}
+.band{padding-block:clamp(32px,5vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:12px;border:2px solid transparent;padding:8px 18px;font-weight:800}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.btn{background:var(--hib);color:#fff}.btn2{background:transparent;border-color:currentColor}
+.lead{font-size:19px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+#top{background:var(--sea);color:#fff}
+#top .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+#top h1{font-size:clamp(40px,7vw,64px);color:#fff}
+#top .lead{color:#cfe7f0}
+.need{background:#fff;color:#10232c;border-radius:16px;padding:16px 18px;margin-top:16px}
+.need>b{font-family:"Baloo 2",sans-serif;font-size:21px;display:block;margin-bottom:6px}
+.need p{margin:0 0 8px;font-size:16px}
+.jot{grid-column:1/-1;display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:start;background:light-dark(#fff6d6,#3a3214);border:2px solid var(--sun);border-radius:16px;padding:14px 18px;margin-top:26px;color:var(--ink)}
+.jot svg{width:52px;height:52px}
+.jot div>b:first-child{display:block;font-family:"Baloo 2",sans-serif;font-size:20px}
+.jot ul{margin:4px 0 0;padding-left:20px}
+.jot li{margin-bottom:4px}
+.wheelbox{display:grid;justify-items:center;gap:14px}
+#wheel{width:min(100%,380px);aspect-ratio:1;transition:transform 2.6s cubic-bezier(.17,.67,.2,1)}
+.pin{width:0;height:0;border-left:16px solid transparent;border-right:16px solid transparent;border-top:28px solid var(--sun);margin-bottom:-24px;position:relative;z-index:2;filter:drop-shadow(0 2px 0 #0006)}
+#spinres{background:#fff;color:#10232c;border-radius:16px;padding:16px 18px;width:100%;max-width:420px;min-height:120px}
+#spinres b{font-family:"Baloo 2",sans-serif;font-size:22px;display:block;line-height:1.15;margin-bottom:4px}
+#spinres small{color:#4a5d66;font-size:15px}
+.steps-hint{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.steps-hint span{background:#ffffff1f;border-radius:999px;padding:6px 14px;font-size:15px}
+@media(max-width:760px){#top .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header id="top" class="band">
+ <div class="wrap">
+  <div>
+   <h1>Pick your SBA</h1>
+   <p class="lead">Your Human and Social Biology SBA is due next year. This page is for students starting the SBA from scratch. Today you choose what you will study. You may work on your own or in a group. Work through the seven steps in order.</p>
+   <p style="color:#fff">Before this class ends, you (or your group) must share <b>one Google Doc</b> with Mr. Legall. It holds your outline: your topic, your question, who you will survey and five draft survey questions.</p>
+   <div class="need">
+    <b>Before you start, you need two things:</b>
+    <p><b>1. A notebook and a pen.</b> At every step you will write in your notebook first. You type everything up at the end, in Step 6.</p>
+    <p><b>2. A Google account you will keep.</b> Use your own Gmail account, one you will still have next year. Do not use a parent's account or the account on a borrowed phone. Your Google Doc, your Google Form and every answer people give you will live in this account until your SBA is handed in. Make sure you know the password.</p>
+   </div>
+   <div class="steps-hint"><span>Read and learn</span><span>Choose a topic</span><span>Write your question</span><span>Fill in the outline</span><span>Share the Google Doc</span></div>
+   <p style="margin-top:20px"><a href="#note" class="btn" style="display:inline-flex;align-items:center;min-height:48px;padding:10px 26px;border-radius:12px;text-decoration:none;font-weight:800;font-size:18px">Start at Step 1</a></p>
+  </div>
+  <div class="wheelbox">
+   <div class="pin" aria-hidden="true"></div>
+   <svg id="wheel" viewBox="-110 -110 220 220" role="img" aria-label="Topic wheel with five groups of ideas"></svg>
+   <button id="spin" class="btn" style="background:var(--sun);color:#10232c;font-size:19px;padding:10px 32px">Spin for an idea</button>
+   <div id="spinres" aria-live="polite"><b>Stuck for an idea?</b><small>Tap spin. The wheel lands on a kind of topic and picks one idea from it. You do not have to keep it. You will choose properly in Step 4.</small></div>
+  </div>
+ </div>
+</header>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav .scroll{overflow-x:auto;display:flex;gap:6px;padding:8px max(5vw,16px);max-width:1280px;margin:0 auto}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:800;font-size:15px;padding:8px 14px;border-radius:999px;background:var(--panel)}
+nav a:hover{background:var(--sun);color:#10232c}
+nav a span{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--hib);color:#fff;font-size:13px;margin-right:2px}
+nav a.done span{background:var(--teal)}nav a.done span{font-size:0}nav a.done span::after{content:"✓";font-size:14px}
+.stepno{display:inline-block;background:var(--hib);color:#fff;font-weight:800;border-radius:999px;padding:4px 16px;margin-bottom:12px;font-size:15px;grid-column:1/-1;justify-self:start}
+.nextrow{grid-column:1/-1;margin-top:28px;padding-top:20px;border-top:2px dashed var(--line);display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.nextbtn{background:var(--teal);color:#fff;font-size:17px;padding:10px 22px}
+#share .nextrow{border-color:#ffffff44}
+.late{background:var(--panel);font-size:15px;color:var(--soft);padding:10px max(5vw,16px);text-align:center}
+</style>
+<nav aria-label="Steps"><div class="scroll"><a href="#note" id="nav-note"><span>1</span> Read the note</a><a href="#map" id="nav-map"><span>2</span> See the whole SBA</a><a href="#test" id="nav-test"><span>3</span> Good topic?</a><a href="#bank" id="nav-bank"><span>4</span> Choose your topic</a><a href="#question" id="nav-question"><span>5</span> Write your question</a><a href="#outline" id="nav-outline"><span>6</span> Type it up</a><a href="#share" id="nav-share"><span>7</span> Share your doc</a><a href="#further" id="nav-further">Done early?</a></div></nav>
+<div class="late">Came in late? Tap the step the class is on now. Come back to the parts you missed before you hand in your outline.</div>
+
+<style>
+#note .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:start}
+.face{width:84px;height:84px;border-radius:50%;background:var(--hib);color:#fff;display:grid;place-items:center;font:700 34px "Baloo 2",sans-serif}
+#note blockquote{margin:0;font-size:19px}
+#note cite{display:block;font-style:normal;font-weight:800;margin-top:6px}
+@media(max-width:560px){#note .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="note" class="band">
+ <div class="wrap">
+  <div class="stepno">Step 1 of 7: Read this first</div>
+  <div class="face" aria-hidden="true">L</div>
+  <blockquote>
+   <p>I have taught science for more than thirteen years, and every year I watch groups sit in front of a blank page trying to choose an SBA topic. The groups before you studied vaping, sleep, the noise in our own classrooms, pollution in their neighbourhoods, high blood pressure and cancer screening. Every one of them started exactly where you are now, with no idea at all.</p>
+   <p>This page puts their ideas, and some new ones, in one place. Read it on your own or with your group. Choose something you actually want to know the answer to, because you will live with this topic for months. Then share your outline with me.</p>
+   <cite>Mr. Legall</cite>
+  </blockquote>
+ <div class="jot"><svg viewBox="0 0 52 52" aria-hidden="true"><rect x="8" y="5" width="32" height="42" rx="4" fill="#ffb703"/><rect x="8" y="5" width="7" height="42" rx="3" fill="#e63946"/><path d="M20 16h14M20 23h14M20 30h10" stroke="#10232c" stroke-width="2.5" stroke-linecap="round"/><path d="M44 18l4 4-14 14-6 2 2-6z" fill="#0b4f6c"/></svg><div><b>Write in your notebook</b><ul><li>At the top of a fresh page, write <b>HSB SBA</b>, today's date, your name and your class.</li><li>Write <b>On my own</b>, or write the names of everyone in your group.</li></ul></div></div>
+  <div class="nextrow"><button class="nextbtn" data-done="note" data-next="map">I have finished Step 1. Go to Step 2</button></div>
+ </div>
+</section>
+
+<style>
+#map{background:var(--panel)}
+.path{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin:22px 0 30px;padding:0;list-style:none}
+.path li{background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:14px 12px;position:relative}
+.path li b{display:block;font-family:"Baloo 2",sans-serif;font-size:30px;color:var(--teal);line-height:1}
+.path li.now{border-color:var(--hib);background:var(--hib);color:#fff}
+.path li.now b{color:#fff}
+.path li.now::after{content:"You are here";position:absolute;top:-13px;left:10px;background:var(--sun);color:#10232c;font-size:13px;font-weight:800;padding:1px 10px;border-radius:999px}
+@media(max-width:900px){.path{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.marks{display:flex;height:64px;border-radius:12px;overflow:hidden;border:2px solid var(--line)}
+.marks div{display:grid;place-items:center;font-size:13px;font-weight:800;color:#10232c;background:#d9e6ea;border-right:2px solid var(--bg);text-align:center;line-height:1.1;padding:2px}
+.marks div.hot{background:var(--sun)}
+.mkey{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:15px;color:var(--soft)}
+.words{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:28px}
+.words div{background:var(--bg);border-radius:14px;padding:14px 16px}
+.words b{color:var(--hib);font-size:18px}
+</style>
+<section id="map" class="band">
+ <div class="wrap">
+  <div class="stepno">Step 2 of 7: See the whole SBA</div>
+  <h2>The whole SBA, in one picture</h2>
+  <p class="lead">You may work on your own or in a group. In a group, you collect the data together, but each of you writes up your own report. Today is only the first step, but every step after it depends on it.</p>
+  <ol class="path">
+   <li class="now"><b>1</b>Pick a health or environmental issue</li>
+   <li><b>2</b>Ask one clear question about it</li>
+   <li><b>3</b>Build a questionnaire on Google Forms</li>
+   <li><b>4</b>Send it out and collect answers</li>
+   <li><b>5</b>Turn the answers into charts</li>
+   <li><b>6</b>Explain what the numbers mean</li>
+   <li><b>7</b>Recommend and reflect</li>
+  </ol>
+  <h3>Where the 40 marks are</h3>
+  <p>The yellow parts are built on what you choose today. That is 14 of the 40 marks. A weak topic makes all the other parts harder too.</p>
+  <div class="marks" id="marks"></div>
+  <div class="mkey" id="mkey"></div>
+  <div class="words">
+   <div><b>Issue</b><br>A health or environmental problem that affects real people here, for example sweet drinks and diabetes, or noise at school.</div>
+   <div><b>Questionnaire</b><br>The list of questions you ask people. Yours will be a Google Form.</div>
+   <div><b>Sample</b><br>The people who answer your questionnaire. You must say who they are and how many.</div>
+   <div><b>Problem statement</b><br>The one question your whole SBA tries to answer.</div>
+   <div><b>Aim</b><br>One sentence saying what your study sets out to find. It must match the problem statement.</div>
+  </div>
+ <div class="jot"><svg viewBox="0 0 52 52" aria-hidden="true"><rect x="8" y="5" width="32" height="42" rx="4" fill="#ffb703"/><rect x="8" y="5" width="7" height="42" rx="3" fill="#e63946"/><path d="M20 16h14M20 23h14M20 30h10" stroke="#10232c" stroke-width="2.5" stroke-linecap="round"/><path d="M44 18l4 4-14 14-6 2 2-6z" fill="#0b4f6c"/></svg><div><b>Write in your notebook</b><ul><li>Copy the five words from the boxes above: issue, questionnaire, sample, problem statement and aim.</li><li>Beside each word, write what it means <b>in your own words</b>. Do not copy the box word for word.</li></ul></div></div>
+  <div class="nextrow"><button class="nextbtn" data-done="map" data-next="test">I have finished Step 2. Go to Step 3</button></div>
+ </div>
+</section>
+
+<style>
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:22px 0 34px}
+.checks div{border:2px solid var(--line);border-radius:16px;padding:16px}
+.checks svg{width:44px;height:44px;display:block;margin-bottom:6px}
+.quiz{display:grid;gap:12px}
+.qi{border:2px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+.qi .t{font-weight:800}
+.qi .fb{grid-column:1/-1;display:none;border-radius:10px;padding:10px 12px;font-size:16px}
+.qi.ok .fb{display:block;background:light-dark(#e2f4ee,#163b33)}
+.qi.no .fb{display:block;background:light-dark(#fde8ea,#45202a)}
+.qi .bt{display:flex;gap:8px;flex-wrap:wrap}
+.qi .bt button{background:var(--panel);border-color:var(--line);font-size:15px;padding:6px 14px}
+#qscore{font-weight:800;color:var(--hib)}
+@media(max-width:560px){.qi{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="test" class="band">
+ <div class="wrap">
+  <div class="stepno">Step 3 of 7: Learn what makes a good topic</div>
+  <h2>Is it a good topic? Four checks</h2>
+  <p class="lead">A good SBA topic passes all four. If yours fails one, you can usually fix it by making it smaller.</p>
+  <div class="checks">
+   <div><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#e63946"/><path d="M22 11v22M11 22h22" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg><h3>It is about health or the environment</h3>The mark scheme asks for a current health-related or environmental issue. Football teams and phone brands do not count.</div>
+   <div><svg viewBox="0 0 44 44"><rect x="9" y="4" width="26" height="36" rx="4" fill="#2a9d8f"/><path d="M15 14h14M15 21h14M15 28h9" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><h3>You can find out by asking people</h3>Your data comes from a questionnaire. If the answer needs a blood test or a laboratory, you cannot do it.</div>
+   <div><svg viewBox="0 0 44 44"><circle cx="13" cy="15" r="6" fill="#ffb703"/><circle cx="31" cy="15" r="6" fill="#ffb703"/><circle cx="22" cy="27" r="6" fill="#ffb703"/><path d="M5 40c2-7 14-7 16 0M23 40c2-7 14-7 16 0" fill="#ffb703"/></svg><h3>You can reach enough people</h3>Aim for at least 30 people who fit your topic. Students are easy to reach. Adults over 60 are harder.</div>
+   <div><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="none" stroke="#8e5cc2" stroke-width="4"/><circle cx="22" cy="22" r="9" fill="none" stroke="#8e5cc2" stroke-width="4"/><circle cx="22" cy="22" r="3" fill="#8e5cc2"/></svg><h3>It is small and clear</h3>One issue, one group of people, one question. "Cancer" is too big. "Do adults in Arima get screened for cancer?" is the right size.</div>
+  </div>
+  <h3>Try it: good topic, or does it need fixing?</h3>
+  <p>Tap your answer for each one. <span id="qscore"></span></p>
+  <div class="quiz" id="quiz"></div>
+ <div class="jot"><svg viewBox="0 0 52 52" aria-hidden="true"><rect x="8" y="5" width="32" height="42" rx="4" fill="#ffb703"/><rect x="8" y="5" width="7" height="42" rx="3" fill="#e63946"/><path d="M20 16h14M20 23h14M20 30h10" stroke="#10232c" stroke-width="2.5" stroke-linecap="round"/><path d="M44 18l4 4-14 14-6 2 2-6z" fill="#0b4f6c"/></svg><div><b>Write in your notebook</b><ul><li>Write the four checks as a list: health or environment, you can ask people, enough people, small and clear.</li><li>You will test your ideas against them in Step 4.</li></ul></div></div>
+  <div class="nextrow"><button class="nextbtn" data-done="test" data-next="bank">I have finished Step 3. Go to Step 4</button></div>
+ </div>
+</section>
+
+<style>
+#bank{background:var(--panel)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 8px}
+.chips button{background:var(--bg);border-color:var(--line);font-size:15px;padding:6px 16px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#count{color:var(--soft);font-size:15px;margin-bottom:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.card{background:var(--bg);border-radius:16px;padding:16px 18px 14px;display:flex;flex-direction:column;gap:8px;border-top:8px solid var(--c)}
+.card h3{margin:0}
+.card .tag{font-size:13px;font-weight:800;color:var(--soft)}
+.card .past{display:inline-block;background:var(--sun);color:#10232c;font-size:13px;font-weight:800;border-radius:999px;padding:1px 10px;margin-left:6px}
+.card ul{margin:0;padding-left:20px;font-size:16px}
+.card .why{font-size:15px;color:var(--soft);margin:0}
+.card .who{font-size:16px;margin:0}
+.card .row{display:flex;gap:8px;margin-top:auto;padding-top:6px;flex-wrap:wrap}
+.card .row button{font-size:15px;padding:6px 14px}
+.star[aria-pressed=true]{background:var(--sun);color:#10232c;border-color:var(--sun)}
+</style>
+<section id="bank" class="band">
+ <div class="wrap">
+  <div class="stepno">Step 4 of 7: Choose your topic</div>
+  <h2>Choose your topic</h2>
+  <p class="lead">Thirty starting points. The ones marked <b>Done before</b> were real topics from groups before you. You may use one of these, change one, or bring your own idea.</p>
+  <p>Tap <b>Save</b> on the ones you like. When you decide on one, tap <b>Pick this</b> and it will fill in the question builder and your outline.</p>
+  <div class="chips" id="chips" role="group" aria-label="Filter ideas"></div>
+  <div id="count"></div>
+  <div class="cards" id="cards"></div>
+ <div class="jot"><svg viewBox="0 0 52 52" aria-hidden="true"><rect x="8" y="5" width="32" height="42" rx="4" fill="#ffb703"/><rect x="8" y="5" width="7" height="42" rx="3" fill="#e63946"/><path d="M20 16h14M20 23h14M20 30h10" stroke="#10232c" stroke-width="2.5" stroke-linecap="round"/><path d="M44 18l4 4-14 14-6 2 2-6z" fill="#0b4f6c"/></svg><div><b>Write in your notebook</b><ul><li>Write down your <b>top three</b> ideas.</li><li>Put a tick beside each check that the idea passes. Cross out any idea that fails a check.</li><li>Circle the one you choose.</li><li>Under it, write two or three sentences on why this topic matters to you, or in Trinidad and Tobago.</li></ul></div></div>
+  <div class="nextrow"><button class="nextbtn" data-done="bank" data-next="question">I have finished Step 4. Go to Step 5</button></div>
+ </div>
+</section>
+
+<style>
+.builder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px;margin-top:20px}
+.builder label{display:block;font-weight:800;margin:12px 0 4px}
+.builder label small{font-weight:400;color:var(--soft)}
+input,select,textarea{width:100%;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px}
+textarea{min-height:90px;resize:vertical}
+.out{background:var(--sea);color:#fff;border-radius:18px;padding:20px 22px;display:grid;gap:14px;align-content:start}
+.out .lab{font-weight:800;color:var(--sun);font-size:15px}
+.out p{font-size:19px;margin:0}
+.out .note{font-size:15px;color:#cfe7f0}
+@media(max-width:760px){.builder{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="question" class="band">
+ <div class="wrap">
+  <div class="stepno">Step 5 of 7: Write your question</div>
+  <h2>Turn your topic into a question</h2>
+  <p class="lead">Your problem statement and aim are worth 2 marks each. Fill in the three boxes and the sentences build themselves. Then change the words until they sound like you.</p>
+  <div class="builder">
+   <div>
+    <label for="b-thing">1. The thing you are studying <small>(the cause or habit)</small></label>
+    <input id="b-thing" value="late-night phone use">
+    <label for="b-effect">2. What it might affect</label>
+    <input id="b-effect" value="sleep and focus in class">
+    <label for="b-group">3. The people you will ask <small>(your sample)</small></label>
+    <input id="b-group" value="Form 4 students at CUCSS">
+    <p style="font-size:15px;color:var(--soft);margin-top:10px">The boxes start with an example. Replace it with your own topic.</p>
+   </div>
+   <div class="out" aria-live="polite">
+    <div><div class="lab">Problem statement (2 marks)</div><p id="ps1"></p></div>
+    <div><div class="lab">Another way to say it</div><p id="ps2"></p></div>
+    <div><div class="lab">Aim (2 marks)</div><p id="aim"></p></div>
+    <div class="note">In your final SBA, the aim is written in the past tense: "The aim of this study <b>was</b> to determine…", because by then the study is finished.</div>
+    <button id="useq" class="btn" style="background:var(--sun);color:#10232c;justify-self:start">Put these in my outline</button>
+   </div>
+  </div>
+ <div class="jot"><svg viewBox="0 0 52 52" aria-hidden="true"><rect x="8" y="5" width="32" height="42" rx="4" fill="#ffb703"/><rect x="8" y="5" width="7" height="42" rx="3" fill="#e63946"/><path d="M20 16h14M20 23h14M20 30h10" stroke="#10232c" stroke-width="2.5" stroke-linecap="round"/><path d="M44 18l4 4-14 14-6 2 2-6z" fill="#0b4f6c"/></svg><div><b>Write in your notebook</b><ul><li>Write your problem statement, the one question your study will answer.</li><li>Write your aim, starting: <b>The aim of this study is to determine…</b></li><li>Use the builder above to help, but change the words until they sound like you.</li></ul></div></div>
+  <div class="nextrow"><button class="nextbtn" data-done="question" data-next="outline">I have finished Step 5. Go to Step 6</button></div>
+ </div>
+</section>
+
+<style>
+#outline{background:var(--panel)}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 22px;margin-top:18px}
+.form .full{grid-column:1/-1}
+.form label{display:block;font-weight:800;margin:14px 0 4px}
+.form label small{font-weight:400;color:var(--soft)}
+.meter{height:14px;background:var(--bg);border-radius:999px;overflow:hidden;border:2px solid var(--line);margin:10px 0 4px}
+.meter div{height:100%;background:var(--teal);width:0;transition:width .3s}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;align-items:center}
+.acts a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:12px;font-weight:800;text-decoration:none;background:var(--sea2);color:#fff}
+#msg{font-weight:800;color:var(--teal)}
+.next{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:30px}
+.next div{background:var(--bg);border-radius:14px;padding:14px 16px}
+.next b{display:block;color:var(--hib)}
+@media(max-width:700px){.form{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="outline" class="band">
+ <div class="wrap">
+  <div class="stepno">Step 6 of 7: Type it up</div>
+  <h2>Type up your outline</h2>
+  <p class="lead">Most of this is already in your notebook. First, write the parts you do not have yet: who you will survey, how many people, how you will share your Form, five draft questions, one chart and one problem you might face. Then type everything into the boxes below. A group makes one outline, not one each. When it is done, you will put it in a Google Doc and share it with Mr. Legall. What you type stays on this phone or laptop until you clear it.</p>
+  <div class="meter" aria-hidden="true"><div id="bar"></div></div>
+  <div id="filled" style="font-size:15px;color:var(--soft)"></div>
+  <form class="form" id="f" autocomplete="off">
+   <div class="full"><label for="o-names">Your full name, or the full names of everyone in your group</label><input id="o-names"></div>
+   <div class="full"><label for="o-gmail">The Gmail account you will use for the SBA <small>(one you will keep)</small></label><input id="o-gmail" type="email" inputmode="email" placeholder="example: yourname@gmail.com"></div>
+   <div><label for="o-class">Class</label><select id="o-class"><option value="">Choose</option><option>4Ania</option><option>4Barnabus</option><option>4Caleb</option><option>Other</option></select></div>
+   <div><label for="o-topic">Our topic</label><input id="o-topic"></div>
+   <div class="full"><label for="o-why">Why this matters to us, or in Trinidad and Tobago <small>(two or three sentences)</small></label><textarea id="o-why"></textarea></div>
+   <div class="full"><label for="o-ps">Problem statement <small>(our one question)</small></label><input id="o-ps"></div>
+   <div class="full"><label for="o-aim">Aim</label><input id="o-aim"></div>
+   <div><label for="o-who">Who we will survey</label><input id="o-who" placeholder="Example: Form 3 to Form 5 students at our school"></div>
+   <div><label for="o-n">How many people <small>(aim for 30 or more)</small></label><input id="o-n" inputmode="numeric"></div>
+   <div class="full"><label for="o-share">How we will get the Google Form to them</label><input id="o-share" placeholder="Example: WhatsApp class groups and family chats"></div>
+   <div class="full"><label for="o-qs">Five draft survey questions <small>(one per line)</small></label><textarea id="o-qs" style="min-height:150px"></textarea></div>
+   <div><label for="o-chart">One chart we expect to make</label><input id="o-chart" placeholder="Example: bar chart of hours of sleep"></div>
+   <div><label for="o-limit">One problem we might face</label><input id="o-limit" placeholder="Example: people may not answer honestly"></div>
+  </form>
+  <div class="acts">
+   <button id="copy" class="btn">Copy our outline</button>
+   <button id="present" class="btn2">Show it on screen</button>
+   <button id="clear" class="btn2">Clear</button>
+   <span id="msg" aria-live="polite"></span>
+  </div>
+  <p style="font-size:15px;color:var(--soft);margin-top:10px"><b>Show it on screen</b> puts your outline in large letters, so you can share your screen when Mr. Legall calls on you.</p>
+  <div class="next">
+   <div><b>Before class ends</b>Every box filled, every name spelled correctly, and the Google Doc shared with Mr. Legall.</div>
+   <div><b>Something very personal?</b>If your topic touches something private, talk to Mr. Legall before you start. People may not answer honestly, and they must feel safe.</div>
+   <div><b>Never collect names</b>Your Google Form should not ask for people's names. People answer more honestly when no one can tell who said what.</div>
+  </div>
+ <div class="nextrow"><button class="nextbtn" data-done="outline" data-next="share">I have finished Step 6. Go to Step 7</button></div>
+ </div>
+</section>
+
+<style>
+#share{background:var(--sea);color:#fff}
+#share .lead{color:#cfe7f0}
+.mail{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#fff;color:#10232c;border-radius:16px;padding:14px 18px;margin:18px 0 8px;max-width:640px}
+.mail b{font-size:clamp(20px,4vw,26px);font-family:"Baloo 2",sans-serif;flex:1 1 230px}
+.mail button{background:var(--sun);color:#10232c}
+.tabs{display:flex;gap:8px;margin:22px 0 14px}
+.tabs button{background:transparent;color:#fff;border-color:#ffffff66}
+.tabs button[aria-pressed=true]{background:#fff;color:#10232c;border-color:#fff}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;list-style:none;padding:0;margin:0}
+.how li{background:#ffffff17;border-radius:14px;padding:14px 16px}
+.how li b:first-child{display:block;font-family:"Baloo 2",sans-serif;font-size:28px;color:var(--sun);line-height:1}
+.how a{color:var(--sun);font-weight:800}
+.fname{background:#ffffff17;border-radius:12px;padding:10px 14px;margin-top:16px;font-size:16px}
+.fname code{font:800 17px "Nunito Sans",system-ui,sans-serif;color:var(--sun)}
+</style>
+<section id="share" class="band">
+ <div class="wrap">
+  <div class="stepno">Step 7 of 7: Share your Google Doc</div>
+  <h2>Put it in a Google Doc and share it</h2>
+  <p class="lead">If you are working on your own, you do this yourself. If you are in a group, one person does it while the others watch. Sharing the document with Mr. Legall is how you hand it in. There is nothing to send. Once it is shared, he can always open it.</p>
+  <div class="mail"><b>legall.ev@gmail.com</b><button id="copymail">Copy the email</button></div>
+  <p style="color:#cfe7f0;font-size:15px">In a group? Also share it with everyone in your group, so that nobody can say they did not have it.</p>
+  <div class="tabs" role="group" aria-label="Choose your device"><button data-dev="phone" aria-pressed="true">On a phone</button><button data-dev="laptop" aria-pressed="false">On a laptop</button></div>
+  <ol class="how" id="how-phone">
+   <li><b>1</b>Scroll up to your outline and tap <b>Copy our outline</b>.</li>
+   <li><b>2</b>Check that you are signed in to the Gmail account you will keep. Open the <b>Google Docs</b> app. Tap the <b>+</b> (on some phones it is the <b>New</b> button), then <b>New document</b>.</li>
+   <li><b>3</b>Press and hold on the empty page, then tap <b>Paste</b>.</li>
+   <li><b>4</b>Tap the title at the top and rename the document. Use the name below.</li>
+   <li><b>5</b>Tap the <b>Share</b> icon (the little person with a +). If you cannot see it, tap <b>⋮</b>, then <b>Share and export</b>, then <b>Share</b>.</li>
+   <li><b>6</b>Type <b>legall.ev@gmail.com</b>, set the access to <b>Editor</b>, and tap <b>Send</b>. If you are in a group, add your group members the same way.</li>
+  </ol>
+  <ol class="how" id="how-laptop" hidden>
+   <li><b>1</b>Scroll up to your outline and click <b>Copy our outline</b>.</li>
+   <li><b>2</b>Check that you are signed in to the Gmail account you will keep. Open a new Google Doc: <a href="https://docs.new" target="_blank" rel="noopener">docs.new</a>. Sign in with your Google account if it asks.</li>
+   <li><b>3</b>Click on the empty page and press <b>Ctrl + V</b> to paste.</li>
+   <li><b>4</b>Click <b>Untitled document</b> at the top left and rename it. Use the name below.</li>
+   <li><b>5</b>Click the blue <b>Share</b> button at the top right.</li>
+   <li><b>6</b>Type <b>legall.ev@gmail.com</b>, set the access to <b>Editor</b>, and click <b>Send</b>. If you are in a group, add your group members the same way.</li>
+  </ol>
+  <div class="fname">Name your document like this: <code>HSB SBA Outline – Class – Surname(s)</code><br>On your own: <code>HSB SBA Outline – 4Ania – Baptiste</code><br>In a group: <code>HSB SBA Outline – 4Caleb – Ali, Baptiste, Joseph</code> <span style="color:#cfe7f0;font-size:14px">(example names)</span></div>
+ <div class="jot"><svg viewBox="0 0 52 52" aria-hidden="true"><rect x="8" y="5" width="32" height="42" rx="4" fill="#ffb703"/><rect x="8" y="5" width="7" height="42" rx="3" fill="#e63946"/><path d="M20 16h14M20 23h14M20 30h10" stroke="#10232c" stroke-width="2.5" stroke-linecap="round"/><path d="M44 18l4 4-14 14-6 2 2-6z" fill="#0b4f6c"/></svg><div><b>Write in your notebook</b><ul><li>Write down the name of your Google Doc and the Gmail account it is in.</li><li>Tick it off in your notebook once Mr. Legall has been added as an editor.</li></ul></div></div>
+  <div class="nextrow"><button class="nextbtn" data-done="share" data-next="further">I have shared my doc. What do I do now?</button></div>
+ </div>
+</section>
+
+<style>
+.go{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:22px}
+.go article{border:2px solid var(--line);border-radius:18px;padding:18px 20px}
+.stop{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:start;background:light-dark(#fde8ea,#45202a);border:3px solid var(--hib);border-radius:18px;padding:18px 20px;margin-top:20px}
+.stop svg{width:64px;height:64px}
+.stop div>b:first-child{font-size:22px;line-height:1.1;font-family:"Baloo 2",sans-serif;color:var(--hib);display:block;margin-bottom:4px}
+.stop p{margin:0 0 6px}
+.mini{padding-left:22px;margin:6px 0 10px}.mini li{margin-bottom:6px}
+.go h3 span{color:var(--hib)}
+.go ul{padding-left:20px;margin:6px 0 0}
+.go li{margin-bottom:6px}
+.types{display:grid;gap:8px;margin-top:10px}
+.types div{background:var(--panel);border-radius:10px;padding:8px 12px;font-size:16px}
+.types b{color:var(--teal)}
+.bad{background:light-dark(#fde8ea,#45202a);border-radius:10px;padding:8px 12px;font-size:16px;margin-top:8px}
+.good{background:light-dark(#e2f4ee,#163b33);border-radius:10px;padding:8px 12px;font-size:16px;margin-top:6px}
+</style>
+<section id="further" class="band">
+ <div class="wrap">
+  <h2>Done early? Keep going</h2>
+  <p class="lead">If your Google Doc is already shared, do not sit and wait. Start the next job you will need anyway: your Google Form. Do these in order, A to D.</p>
+  <div class="stop">
+   <svg viewBox="0 0 60 60" aria-hidden="true"><path d="M18 3h24l15 15v24L42 57H18L3 42V18z" fill="#e63946"/><path d="M17 30h26" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg>
+   <div><b>Do NOT publish your Form.</b><p>Google Forms has a <b>Publish</b> button. Do not press it, and do not send the link to anyone yet. First you add Mr. Legall as an <b>editor</b> (Step C below). He checks your questions and tells you when your Form is approved. Only after he approves it do you publish it and send it out.</p><p>Why? Once people start answering, you cannot fix a bad question without spoiling the answers you already have.</p></div>
+  </div>
+  <div class="go">
+   <article>
+    <h3><span>A.</span> Build your Google Form</h3>
+    <p>Use the same Gmail account as your Google Doc. Open <a href="https://forms.new" target="_blank" rel="noopener">forms.new</a> on a laptop, or go to forms.google.com on a phone. Give it the same title as your topic, then type in your questions from your outline.</p>
+    <p><b>Start with these two questions:</b> age group, then gender. Later you can compare groups, for example "Do boys and girls answer differently?" The best findings from past groups came from comparisons like this.</p>
+    <p><b>Pick the right kind of question:</b></p>
+    <div class="types">
+     <div><b>Multiple choice</b> — one answer only. Example: "How many school days a week do you eat breakfast?"</div>
+     <div><b>Checkboxes</b> — tick all that apply. Example: "Where do you learn about vaping? Tick all that apply."</div>
+     <div><b>Linear scale</b> — 1 to 5. Example: "How stressed do you feel before exams?"</div>
+    </div>
+    <p style="margin-top:10px">To see what your Form looks like to other people, tap the <b>eye</b> icon (Preview). Preview does not publish anything.</p>
+   </article>
+   <article>
+    <h3><span>B.</span> Fix your survey questions</h3>
+    <p>A bad question gives you data you cannot use. Check each question against these rules.</p>
+    <ul>
+     <li><b>Ask about one thing at a time.</b>
+      <div class="bad">Do you eat breakfast and lunch every day?</div>
+      <div class="good">How many days a week do you eat breakfast?</div></li>
+     <li><b>Do not push people towards an answer.</b>
+      <div class="bad">Don't you agree vaping is dangerous?</div>
+      <div class="good">How harmful do you think vaping is? (1 to 5)</div></li>
+     <li><b>Give choices instead of open boxes.</b> Choices can become charts. Typed answers are hard to count.</li>
+     <li><b>Never ask for names.</b> People answer more honestly when nobody knows who they are.</li>
+    </ul>
+   </article>
+   <article>
+    <h3><span>C.</span> Add Mr. Legall as an editor, then wait</h3>
+    <ol class="mini">
+     <li>In your Form, tap <b>⋮</b> (three dots) at the top right.</li>
+     <li>Tap <b>Add collaborators</b>.</li>
+     <li>Under <b>Editors</b>, type <b>legall.ev@gmail.com</b>.</li>
+     <li>Tap <b>Send</b> or <b>Done</b>.</li>
+     <li>Tell Mr. Legall in class that your Form is ready for him to check.</li>
+    </ol>
+    <p>He may change your questions or leave comments. Wait until he tells you it is <b>approved</b>. Then, and only then, you may publish it.</p>
+   </article>
+   <article>
+    <h3><span>D.</span> While you wait: find one local statistic</h3>
+    <p>Your background must show why the issue matters here. Find one number about Trinidad and Tobago on your topic. Write down where it came from and the year.</p>
+    <p><b>Places to look:</b> Trinidad Guardian (guardian.co.tt), Newsday (newsday.co.tt), the Ministry of Health website, and PAHO (the Pan American Health Organization).</p>
+    <p>Add it to your Google Doc under "Why this matters".</p>
+   </article>
+  </div>
+  <p style="margin-top:22px">Further along than all of this? The full SBA guide shows every section, the marks and how to write it: <a href="https://legallev-teach.github.io/hsb-sba-guide/" target="_blank" rel="noopener" style="color:var(--hib);font-weight:800">legallev-teach.github.io/hsb-sba-guide</a></p>
+ </div>
+</section>
+
+<style>
+#show{position:fixed;inset:0;z-index:20;background:var(--sea);color:#fff;overflow:auto;padding:24px max(5vw,16px)}
+#show[hidden]{display:none}
+#show .in{max-width:1000px;margin:0 auto}
+#show dl{display:grid;gap:14px;margin:18px 0}
+#show dt{color:var(--sun);font-weight:800;font-size:16px}
+#show dd{margin:0;font-size:clamp(20px,3vw,28px);line-height:1.35;white-space:pre-line}
+#show button{background:#fff;color:#10232c;position:sticky;top:0}
+</style>
+<div id="show" hidden role="dialog" aria-label="Our outline, large"><div class="in"><button id="closeshow">Close</button><dl id="showlist"></dl></div></div>
+
+<script>
+{
+const CATS=[
+ {k:"habits",n:"Food, sleep and habits",c:"#ffb703"},
+ {k:"subs",n:"Vaping, drugs and alcohol",c:"#e63946"},
+ {k:"dis",n:"Disease and awareness",c:"#2a9d8f"},
+ {k:"env",n:"Environment",c:"#6a994e"},
+ {k:"mind",n:"Stress and the mind",c:"#8e5cc2"}];
+const I=[
+ ["habits","Sleep and schoolwork",1,"Students at our school","On a school night, what time do you usually fall asleep?","How often do you feel sleepy in class?","Teenagers need more sleep than adults, and late nights are very common.","the amount of sleep students get","their focus and performance in class","secondary school students"],
+ ["habits","Phones in bed",0,"Students at our school","Do you use your phone after you lie down to sleep?","How long does it take you to fall asleep?","The light and the scrolling both keep the brain awake.","late-night phone use","sleep and focus in class","Form 4 students"],
+ ["habits","Skipping breakfast",0,"Students at our school","How many school days a week do you eat breakfast?","Before lunch, do you feel tired, hungry or unable to focus?","The brain runs on glucose. A morning with no food can show up in class.","skipping breakfast","concentration in morning classes","secondary school students"],
+ ["habits","Sweet drinks every day",0,"Students, or students and their parents","How many sweet drinks (soft drinks, juice boxes, sweet tea) do you have in a day?","Does anyone in your family have diabetes?","Diabetes is one of the biggest health problems in Trinidad and Tobago. Find a local statistic.","drinking sweet drinks","awareness of diabetes risk","secondary school students"],
+ ["habits","Water on hot school days",0,"Students at our school","How many bottles of water do you drink on a school day?","How often do you get a headache in the afternoon?","In our heat we lose a lot of water through sweat.","how much water students drink","headaches and tiredness at school","secondary school students"],
+ ["habits","Exercise outside of PE",0,"Students, or young adults","How many days a week are you active for 30 minutes or more?","What stops you from exercising more?","Inactivity links to obesity, heart disease and diabetes later in life.","the amount of exercise","energy and weight","teenagers in our community"],
+ ["habits","Earphones and hearing",0,"Students at our school","How many hours a day do you wear earphones?","After using them, do you ever hear ringing in your ears?","Loud sound damages the hair cells in the inner ear, and they do not grow back.","loud earphone use","hearing problems such as ringing ears","secondary school students"],
+ ["habits","Screens and tired eyes",0,"Students at our school","How many hours a day are you on a screen?","After screen time, do your eyes feel dry, tired or blurry?","Phones and laptops are now part of school work and play.","screen time","eye strain","secondary school students"],
+ ["habits","Fried food at lunch",0,"Students at our school","Where does your lunch usually come from: home, the cafeteria or a shop?","How many times a week do you eat fried food?","Fats and salt in fried food link to heart disease and high blood pressure.","eating fried food at lunch","heart-health habits","secondary school students"],
+ ["subs","Vaping versus cigarettes",1,"Secondary school students","Which do you think is more harmful: vaping or cigarettes?","Who or what first got you curious about vaping?","Vapes are easy to hide and many teens think they are harmless.","vaping","how students see its harm compared to cigarettes","secondary school students"],
+ ["subs","Drug use among secondary students",1,"Secondary school students","Has anyone ever offered you drugs at or near school?","Do your parents talk to you about drugs?","Early use can affect the developing brain.","early exposure to drugs","drug use","secondary school students"],
+ ["subs","Marijuana: how teens see it",1,"Students and young adults","Where do you learn most about marijuana: friends, social media or school?","Do your friends think using marijuana is normal?","Ideas about marijuana have changed since the law changed in 2019.","where teens learn about marijuana","how they see its risks","teenagers in our community"],
+ ["subs","Alcohol: the first taste",0,"Students, or young adults","At what age did you first taste alcohol, if ever?","Where was it: at home, a fete, a lime?","Alcohol is around many family events and fetes.","early alcohol use","drinking habits","teenagers in our community"],
+ ["subs","Energy drinks",0,"Students at our school","How many energy drinks do you drink in a week?","Why do you drink them: studying, sport or taste?","They carry a lot of caffeine and sugar.","energy drink use","sleep and heart rate","secondary school students"],
+ ["dis","High blood pressure and age",1,"Adults of different ages in your community","Have you ever been told you have high blood pressure?","How often do you check your blood pressure?","Many people have high blood pressure and do not know it.","age","high blood pressure and how often it is checked","adults in our community"],
+ ["dis","Cancer screening: knowing versus doing",1,"Adults in your community","Have you ever been screened for cancer?","What stops people from getting screened?","Many people know screening matters but never go.","fear and cost","cancer screening","adults in our community"],
+ ["dis","When the flu starts",1,"Families in your community","What do you do first when you get flu symptoms?","Do you stay home when you are sick, or go out?","Flu spreads fast in crowded schools and maxi taxis.","what people do when flu starts","how the flu spreads","families in our community"],
+ ["dis","Signs of diabetes",0,"Adults in your community","Can you name two warning signs of diabetes?","When last did you test your blood sugar?","Catching diabetes early prevents damage to the eyes, kidneys and feet.","knowledge of warning signs","early testing for diabetes","adults in our community"],
+ ["dis","Salt at the table",0,"Families in your community","Do you add salt to food before tasting it?","How often do you eat salty snacks?","Too much salt raises blood pressure, which can lead to stroke.","salt in the diet","awareness of high blood pressure","families in our community"],
+ ["dis","Dengue and mosquitoes at home",0,"Households in your area","Do you store water in drums or buckets?","How often do you check your yard for standing water?","The Aedes mosquito breeds in clean standing water around our homes.","household water storage","mosquito breeding and dengue risk","households in our community"],
+ ["dis","Handwashing at school",0,"Students at our school","When you use the school washroom, is there soap?","Do you wash your hands before you eat lunch?","Unwashed hands spread germs that cause stomach illness and flu.","handwashing habits","illness at school","secondary school students"],
+ ["env","Pollution and life in my neighbourhood",1,"Residents of your area","What kind of pollution do you notice most where you live?","How does it affect your quality of life?","Pollution affects breathing, sleep and how people feel about where they live.","pollution","quality of life","residents of our community"],
+ ["env","Noise at school",1,"Students in different classes","Which class do you think is the loudest?","Does noise make it hard for you to learn?","Noise affects concentration and can raise stress.","classroom noise","concentration and learning","students at our school"],
+ ["env","Saharan dust and breathing",0,"Students and families","Do you notice the haze from Saharan dust?","On dusty days, does anyone at home have trouble breathing?","Dust from Africa reaches the Caribbean every year and irritates the airways.","Saharan dust","breathing problems","families in our community"],
+ ["env","Burning rubbish",0,"Households in your area","How does your household get rid of garbage?","Does anyone near you burn rubbish?","Burning rubbish releases smoke that harms the lungs.","burning rubbish","breathing problems and air quality","households in our community"],
+ ["env","Flooding and health",0,"Households in flood-prone areas","Has your area flooded in the last two years?","Did anyone at home get sick after the flood?","Floodwater carries germs, including the one that causes leptospirosis.","flooding","illness after floods","households in our community"],
+ ["env","Litter and plastic at school",0,"Students at our school","Where do you put your empty bottle after lunch?","Are there enough bins on the compound?","Plastic blocks drains, which leads to flooding and mosquitoes.","littering habits","a clean school environment","secondary school students"],
+ ["mind","Exam stress",0,"Students at our school","From 1 to 5, how stressed do you feel before exams?","What do you do to cope with stress?","Stress affects sleep, appetite and memory.","exam stress","sleep and eating habits","secondary school students"],
+ ["mind","Stress and substance use",1,"Students and young adults","When you feel stressed, who do you talk to?","Do you know someone who uses a substance to deal with stress?","Some young people turn to vapes or alcohol to cope.","stress","substance use","teenagers in our community"],
+ ["mind","Social media and mood",0,"Students at our school","How many hours a day do you spend on social media?","After scrolling, do you usually feel better, the same or worse?","Most teens are online every day.","time on social media","mood","secondary school students"]
+].map((a,i)=>({id:i,cat:a[0],t:a[1],past:a[2],who:a[3],q:[a[4],a[5]],why:a[6],th:a[7],oc:a[8],gr:a[9]}));
+const C=Object.fromEntries(CATS.map(c=>[c.k,c]));
+const $=s=>document.querySelector(s);
+const store={get(k,d){try{const v=localStorage.getItem("sbapick-"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("sbapick-"+k,JSON.stringify(v))}catch(e){}}};
+
+/* wheel */
+const W=$("#wheel");let rot=0;
+const seg=360/CATS.length;
+W.innerHTML=CATS.map((c,i)=>{const a0=(i*seg-90)*Math.PI/180,a1=((i+1)*seg-90)*Math.PI/180,r=100;
+ const x0=r*Math.cos(a0),y0=r*Math.sin(a0),x1=r*Math.cos(a1),y1=r*Math.sin(a1);
+ const am=((i+.5)*seg-90),rad=am*Math.PI/180,lx=60*Math.cos(rad),ly=60*Math.sin(rad);
+ const words=c.n.split(" ");const half=Math.ceil(words.length/2);
+ const l1=words.slice(0,half).join(" "),l2=words.slice(half).join(" ");
+ return `<path d="M0 0L${x0} ${y0}A${r} ${r} 0 0 1 ${x1} ${y1}Z" fill="${c.c}" stroke="#0b4f6c" stroke-width="2"/>
+ <text transform="translate(${lx} ${ly}) rotate(${am>0&&am<180?am-90:am+90})" text-anchor="middle" font-family="Nunito Sans,sans-serif" font-weight="800" font-size="9" fill="${c.k==='habits'?'#10232c':'#fff'}"><tspan x="0" dy="-2">${l1}</tspan><tspan x="0" dy="10">${l2}</tspan></text>`}).join("")+
+ `<circle r="16" fill="#fff" stroke="#0b4f6c" stroke-width="3"/><circle r="5" fill="#e63946"/>`;
+$("#spin").addEventListener("click",()=>{
+ const k=Math.floor(Math.random()*CATS.length);
+ const target=360-(k*seg+seg/2);
+ rot+=360*4+((target-rot%360)+360)%360;
+ W.style.transform=`rotate(${rot}deg)`;
+ const pool=I.filter(x=>x.cat===CATS[k].k),idea=pool[Math.floor(Math.random()*pool.length)];
+ const slow=matchMedia("(prefers-reduced-motion:reduce)").matches;
+ $("#spinres").innerHTML="<b>Spinning…</b>";
+ setTimeout(()=>{$("#spinres").innerHTML=`<small>${CATS[k].n}</small><b>${idea.t}</b><small>Ask: ${idea.q[0]}</small><div style="margin-top:10px"><button class="btn" data-go="${idea.id}" style="font-size:15px">See it in the idea bank</button></div>`},slow?50:2650);
+});
+$("#spinres").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;setFilter("all");const el=document.getElementById("idea-"+b.dataset.go);el.scrollIntoView({block:"center"});el.animate&&el.animate([{outline:"4px solid #ffb703"},{outline:"4px solid transparent"}],{duration:1800});});
+
+/* marks bar */
+const M=[["Background",2,1],["Problem statement",2,1],["Aim",2,1],["Methodology",8,1],["Data",5,0],["Analysis",5,0],["Conclusion",2,0],["Recommend",4,0],["Reflection",6,0],["Layout",4,0]];
+$("#marks").innerHTML=M.map(m=>`<div class="${m[2]?'hot':''}" style="flex:${m[1]}" title="${m[0]}: ${m[1]} marks">${m[1]}</div>`).join("");
+$("#mkey").innerHTML=M.map(m=>`<span>${m[0]} ${m[1]}</span>`).join("");
+
+/* quiz */
+const Q=[["Diabetes",0,"Too big. Diabetes in whom? What about it? Try: \"How many sweet drinks do Form 4 students drink, and do they know the signs of diabetes?\""],
+ ["What is the effect of sleep on how Form 4 students feel in class?",1,"Good. One issue, one group, and you can ask students about it."],
+ ["Measuring the blood sugar of 30 students",0,"You cannot do blood tests. Ask questions instead, for example about sweet drinks and family history."],
+ ["Which football team is the best in T&T?",0,"Not a health or environmental issue, so it cannot earn the background marks."],
+ ["Does noise from the road affect concentration at our school?",1,"Good. An environmental issue, a clear group, and students can answer it."],
+ ["Cancer in the whole Caribbean",0,"Too big. You can only survey people near you. Try: \"Do adults in our community get screened for cancer?\""]];
+let right=0,done=0;
+$("#quiz").innerHTML=Q.map((q,i)=>`<div class="qi" id="q${i}"><div class="t">${q[0]}</div><div class="bt"><button data-q="${i}" data-a="1">Good topic</button><button data-q="${i}" data-a="0">Needs fixing</button></div><div class="fb"></div></div>`).join("");
+$("#quiz").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const i=+b.dataset.q,box=$("#q"+i);if(box.dataset.done)return;
+ const ok=+b.dataset.a===Q[i][1];box.dataset.done=1;done++;if(ok)right++;box.classList.add(ok?"ok":"no");
+ box.querySelector(".fb").textContent=(ok?"Yes. ":"Not quite. ")+Q[i][2];
+ $("#qscore").textContent=`${right} of ${done} right so far`;});
+
+/* idea bank */
+let filter="all";const saved=new Set(store.get("saved",[]));
+const chipList=[["all","All ideas"],...CATS.map(c=>[c.k,c.n]),["past","Done before"],["saved","Our saved ones"]];
+function setFilter(f){filter=f;renderChips();renderCards()}
+function renderChips(){$("#chips").innerHTML=chipList.map(c=>`<button data-f="${c[0]}" aria-pressed="${filter===c[0]}">${c[1]}</button>`).join("")}
+function renderCards(){
+ const list=I.filter(x=>filter==="all"||x.cat===filter||(filter==="past"&&x.past)||(filter==="saved"&&saved.has(x.id)));
+ $("#count").textContent=filter==="saved"&&!list.length?"Nothing saved yet. Tap Save on the ideas you like.":`Showing ${list.length} idea${list.length===1?"":"s"}`;
+ $("#cards").innerHTML=list.map(x=>`<article class="card" id="idea-${x.id}" style="--c:${C[x.cat].c}">
+  <div class="tag">${C[x.cat].n}${x.past?'<span class="past">Done before</span>':''}</div>
+  <h3>${x.t}</h3>
+  <p class="who"><b>Who to ask:</b> ${x.who}</p>
+  <ul><li>${x.q[0]}</li><li>${x.q[1]}</li></ul>
+  <p class="why">${x.why}</p>
+  <div class="row"><button class="btn" data-pick="${x.id}">Pick this</button><button class="btn2 star" data-save="${x.id}" aria-pressed="${saved.has(x.id)}">${saved.has(x.id)?"Saved":"Save"}</button></div></article>`).join("");
+}
+$("#chips").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(b)setFilter(b.dataset.f)});
+$("#cards").addEventListener("click",e=>{
+ const s=e.target.closest("[data-save]");
+ if(s){const id=+s.dataset.save;saved.has(id)?saved.delete(id):saved.add(id);store.set("saved",[...saved]);renderCards();return}
+ const p=e.target.closest("[data-pick]");
+ if(p){const x=I[+p.dataset.pick];$("#b-thing").value=x.th;$("#b-effect").value=x.oc;$("#b-group").value=x.gr;build();
+  const t=$("#o-topic");t.value=x.t;
+  if(!$("#o-who").value)$("#o-who").value=x.who;
+  if(!$("#o-qs").value)$("#o-qs").value=x.q.join("\n")+"\n";
+  saveForm();$("#question").scrollIntoView();}
+});
+renderChips();renderCards();
+
+/* builder */
+const v=id=>$(id).value.trim()||"…";
+function build(){
+ $("#ps1").textContent=`What is the effect of ${v("#b-thing")} on ${v("#b-effect")} among ${v("#b-group")}?`;
+ $("#ps2").textContent=`To what extent does ${v("#b-thing")} affect ${v("#b-effect")} among ${v("#b-group")}?`;
+ $("#aim").textContent=`The aim of this study is to determine the effect of ${v("#b-thing")} on ${v("#b-effect")} among ${v("#b-group")}.`;
+}
+["#b-thing","#b-effect","#b-group"].forEach(id=>$(id).addEventListener("input",build));build();
+$("#useq").addEventListener("click",()=>{$("#o-ps").value=$("#ps1").textContent;$("#o-aim").value=$("#aim").textContent;saveForm();$("#outline").scrollIntoView();});
+
+/* step guide */
+const doneSteps=new Set(store.get("steps",[]));
+function tick(){doneSteps.forEach(k=>{const a=document.getElementById("nav-"+k);if(a)a.classList.add("done")})}
+document.addEventListener("click",e=>{const b=e.target.closest(".nextbtn");if(!b)return;doneSteps.add(b.dataset.done);store.set("steps",[...doneSteps]);tick();
+ const nx=document.getElementById(b.dataset.next);nx.scrollIntoView();const na=document.getElementById("nav-"+b.dataset.next);if(na)na.scrollIntoView({inline:"center",block:"nearest"});});
+tick();
+
+/* outline */
+const F=[["o-names","Name(s)"],["o-gmail","Gmail account for the SBA"],["o-class","Class"],["o-topic","Topic"],["o-why","Why this matters"],["o-ps","Problem statement"],["o-aim","Aim"],["o-who","Who we will survey"],["o-n","How many people"],["o-share","How we will share the Google Form"],["o-qs","Five draft survey questions"],["o-chart","One chart we expect to make"],["o-limit","One problem we might face"]];
+const draft=store.get("outline",{});
+F.forEach(([id])=>{if(draft[id])$("#"+id).value=draft[id]});
+function saveForm(){const d={};F.forEach(([id])=>d[id]=$("#"+id).value);store.set("outline",d);meter()}
+function meter(){const n=F.filter(([id])=>$("#"+id).value.trim()).length;$("#bar").style.width=(n/F.length*100)+"%";$("#filled").textContent=`${n} of ${F.length} boxes filled`}
+$("#f").addEventListener("input",saveForm);$("#f").addEventListener("submit",e=>e.preventDefault());meter();
+function outlineText(){return "HSB SBA OUTLINE\n\n"+F.map(([id,l])=>{const val=$("#"+id).value.trim()||"(not filled in yet)";return id==="o-qs"?`${l}:\n${val}`:`${l}: ${val}`}).join("\n\n")}
+function say(t){$("#msg").textContent=t;setTimeout(()=>$("#msg").textContent="",4000)}
+async function copy(t){try{await navigator.clipboard.writeText(t);return true}catch(e){return false}}
+$("#copy").addEventListener("click",async()=>{say(await copy(outlineText())?"Copied. Now paste it into your Google Doc.":"Copy did not work here. Select the boxes and copy them by hand.")});
+$("#present").addEventListener("click",()=>{const dl=$("#showlist");dl.textContent="";
+ F.forEach(([id,l])=>{const dt=document.createElement("dt"),dd=document.createElement("dd");dt.textContent=l;dd.textContent=$("#"+id).value.trim()||"(not filled in yet)";dl.append(dt,dd)});
+ $("#show").hidden=false;$("#closeshow").focus();});
+$("#closeshow").addEventListener("click",()=>{$("#show").hidden=true;$("#present").focus()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#show").hidden)$("#closeshow").click()});
+$("#copymail").addEventListener("click",async()=>{const ok=await copy("legall.ev@gmail.com");$("#copymail").textContent=ok?"Copied":"Copy did not work";setTimeout(()=>$("#copymail").textContent="Copy the email",3000)});
+document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("[data-dev]");if(!b)return;
+ document.querySelectorAll("[data-dev]").forEach(x=>x.setAttribute("aria-pressed",x===b));
+ $("#how-phone").hidden=b.dataset.dev!=="phone";$("#how-laptop").hidden=b.dataset.dev!=="laptop";});
+$("#clear").addEventListener("click",()=>{if($("#clear").dataset.sure){F.forEach(([id])=>$("#"+id).value="");saveForm();$("#clear").textContent="Clear";delete $("#clear").dataset.sure;say("Cleared.")}else{$("#clear").dataset.sure=1;$("#clear").textContent="Tap again to clear everything";setTimeout(()=>{$("#clear").textContent="Clear";delete $("#clear").dataset.sure},4000)}});
+}
+</script>
+</body>
+</html>
