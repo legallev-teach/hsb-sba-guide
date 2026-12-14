@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SBA picker</title>
-<meta name="claude:search" content="A student page for choosing a Human and Social Biology SBA topic. Students spin a topic wheel, browse a bank of survey-based research ideas, test whether a topic is workable, turn it into a problem statement and aim, and fill in a group outline, then put it in a Google Doc and share it with their teacher. The page leads students through seven numbered steps, with notebook prompts at each step before they type up the outline at the end, and a section for early finishers explains how to build a Google Form and have it approved before publishing. Bright sea-blue and hibiscus design with a spinning wheel.">
+<meta name="claude:search" content="A student page for choosing a Human and Social Biology SBA topic. Students spin a topic wheel, browse a bank of survey-based research ideas for school students or adults in the community, test whether a topic is workable, turn it into a problem statement and aim, and fill in a group outline, then put it in a Google Doc and share it with their teacher. The page leads students through seven numbered steps, with notebook prompts at each step before they type up the outline at the end, and a section for early finishers explains how to build a Google Form and have it approved before publishing. Bright sea-blue and hibiscus design with a spinning wheel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
@@ -182,7 +182,7 @@ nav a.done span{background:var(--teal)}nav a.done span{font-size:0}nav a.done sp
   <div class="checks">
    <div><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#e63946"/><path d="M22 11v22M11 22h22" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg><h3>It is about health or the environment</h3>The mark scheme asks for a current health-related or environmental issue. Football teams and phone brands do not count.</div>
    <div><svg viewBox="0 0 44 44"><rect x="9" y="4" width="26" height="36" rx="4" fill="#2a9d8f"/><path d="M15 14h14M15 21h14M15 28h9" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><h3>You can find out by asking people</h3>Your data comes from a questionnaire. If the answer needs a blood test or a laboratory, you cannot do it.</div>
-   <div><svg viewBox="0 0 44 44"><circle cx="13" cy="15" r="6" fill="#ffb703"/><circle cx="31" cy="15" r="6" fill="#ffb703"/><circle cx="22" cy="27" r="6" fill="#ffb703"/><path d="M5 40c2-7 14-7 16 0M23 40c2-7 14-7 16 0" fill="#ffb703"/></svg><h3>You can reach enough people</h3>Aim for at least 30 people who fit your topic. Students are easy to reach. Adults over 60 are harder.</div>
+   <div><svg viewBox="0 0 44 44"><circle cx="13" cy="15" r="6" fill="#ffb703"/><circle cx="31" cy="15" r="6" fill="#ffb703"/><circle cx="22" cy="27" r="6" fill="#ffb703"/><path d="M5 40c2-7 14-7 16 0M23 40c2-7 14-7 16 0" fill="#ffb703"/></svg><h3>You can reach enough people</h3>Aim for at least 30 people who fit your topic. Classmates, co-workers, church members, family and neighbours are easiest to reach. Choose people you can actually get to.</div>
    <div><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="none" stroke="#8e5cc2" stroke-width="4"/><circle cx="22" cy="22" r="9" fill="none" stroke="#8e5cc2" stroke-width="4"/><circle cx="22" cy="22" r="3" fill="#8e5cc2"/></svg><h3>It is small and clear</h3>One issue, one group of people, one question. "Cancer" is too big. "Do adults in Arima get screened for cancer?" is the right size.</div>
   </div>
   <h3>Try it: good topic, or does it need fixing?</h3>
@@ -195,6 +195,7 @@ nav a.done span{background:var(--teal)}nav a.done span{font-size:0}nav a.done sp
 
 <style>
 #bank{background:var(--panel)}
+.mode{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 4px}.mode span{font-weight:800;margin-right:4px}.mode button{background:var(--bg);border-color:var(--line)}.mode button[aria-pressed=true]{background:var(--hib);color:#fff;border-color:var(--hib)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 8px}
 .chips button{background:var(--bg);border-color:var(--line);font-size:15px;padding:6px 16px}
 .chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -215,8 +216,10 @@ nav a.done span{background:var(--teal)}nav a.done span{font-size:0}nav a.done sp
  <div class="wrap">
   <div class="stepno">Step 4 of 7: Choose your topic</div>
   <h2>Choose your topic</h2>
-  <p class="lead">Thirty starting points. The ones marked <b>Done before</b> were real topics from groups before you. You may use one of these, change one, or bring your own idea.</p>
+  <p class="lead">Forty starting points, for students at school and for adults in the community. The ones marked <b>Done before</b> were real topics from groups before you. You may use one of these, change one, or bring your own idea.</p>
   <p>Tap <b>Save</b> on the ones you like. When you decide on one, tap <b>Pick this</b> and it will fill in the question builder and your outline.</p>
+  <div class="mode" id="mode" role="group" aria-label="Who will you survey?"><span>Who will you survey?</span><button data-mode="school" aria-pressed="true">Students at a school</button><button data-mode="community" aria-pressed="false">People in the community</button></div>
+  <p style="font-size:15px;color:var(--soft)">Not in school, or studying adults? Choose <b>People in the community</b>. Every idea then changes to a version you can do with neighbours, family, co-workers, church members or people on your street.</p>
   <div class="chips" id="chips" role="group" aria-label="Filter ideas"></div>
   <div id="count"></div>
   <div class="cards" id="cards"></div>
@@ -291,14 +294,14 @@ textarea{min-height:90px;resize:vertical}
   <form class="form" id="f" autocomplete="off">
    <div class="full"><label for="o-names">Your full name, or the full names of everyone in your group</label><input id="o-names"></div>
    <div class="full"><label for="o-gmail">The Gmail account you will use for the SBA <small>(one you will keep)</small></label><input id="o-gmail" type="email" inputmode="email" placeholder="example: yourname@gmail.com"></div>
-   <div><label for="o-class">Class</label><select id="o-class"><option value="">Choose</option><option>4Ania</option><option>4Barnabus</option><option>4Caleb</option><option>Other</option></select></div>
+   <div><label for="o-class">Class</label><select id="o-class"><option value="">Choose</option><option>4Ania</option><option>4Barnabus</option><option>4Caleb</option><option>HSB Lessons Level 1</option><option>HSB Lessons Level 2</option><option>Other</option></select></div>
    <div><label for="o-topic">Our topic</label><input id="o-topic"></div>
    <div class="full"><label for="o-why">Why this matters to us, or in Trinidad and Tobago <small>(two or three sentences)</small></label><textarea id="o-why"></textarea></div>
    <div class="full"><label for="o-ps">Problem statement <small>(our one question)</small></label><input id="o-ps"></div>
    <div class="full"><label for="o-aim">Aim</label><input id="o-aim"></div>
-   <div><label for="o-who">Who we will survey</label><input id="o-who" placeholder="Example: Form 3 to Form 5 students at our school"></div>
+   <div><label for="o-who">Who we will survey</label><input id="o-who" placeholder="Example: Form 3 to Form 5 students, or adults on my street"></div>
    <div><label for="o-n">How many people <small>(aim for 30 or more)</small></label><input id="o-n" inputmode="numeric"></div>
-   <div class="full"><label for="o-share">How we will get the Google Form to them</label><input id="o-share" placeholder="Example: WhatsApp class groups and family chats"></div>
+   <div class="full"><label for="o-share">How we will get the Google Form to them</label><input id="o-share" placeholder="Example: WhatsApp family, church and work chats"></div>
    <div class="full"><label for="o-qs">Five draft survey questions <small>(one per line)</small></label><textarea id="o-qs" style="min-height:150px"></textarea></div>
    <div><label for="o-chart">One chart we expect to make</label><input id="o-chart" placeholder="Example: bar chart of hours of sleep"></div>
    <div><label for="o-limit">One problem we might face</label><input id="o-limit" placeholder="Example: people may not answer honestly"></div>
@@ -452,6 +455,7 @@ textarea{min-height:90px;resize:vertical}
 
 <script>
 {
+const store={get(k,d){try{const v=localStorage.getItem("sbapick-"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("sbapick-"+k,JSON.stringify(v))}catch(e){}}};
 const CATS=[
  {k:"habits",n:"Food, sleep and habits",c:"#ffb703"},
  {k:"subs",n:"Vaping, drugs and alcohol",c:"#e63946"},
@@ -488,11 +492,45 @@ const I=[
  ["env","Litter and plastic at school",0,"Students at our school","Where do you put your empty bottle after lunch?","Are there enough bins on the compound?","Plastic blocks drains, which leads to flooding and mosquitoes.","littering habits","a clean school environment","secondary school students"],
  ["mind","Exam stress",0,"Students at our school","From 1 to 5, how stressed do you feel before exams?","What do you do to cope with stress?","Stress affects sleep, appetite and memory.","exam stress","sleep and eating habits","secondary school students"],
  ["mind","Stress and substance use",1,"Students and young adults","When you feel stressed, who do you talk to?","Do you know someone who uses a substance to deal with stress?","Some young people turn to vapes or alcohol to cope.","stress","substance use","teenagers in our community"],
+ ["habits","Eating out versus cooking at home",0,"Families in your community","How many days a week does your household eat food bought outside?","Who usually cooks in your home?","Food from outside is often higher in salt, sugar and fat than food cooked at home.","eating food bought outside","family health habits","households in our community"],
+ ["habits","Shift work and sleep",0,"Shift workers such as security guards, nurses and drivers","What hours do you usually work?","How many hours do you sleep after a night shift?","Working at night upsets the body clock, which affects sleep, appetite and mood.","shift work","sleep and health","shift workers in our community"],
+ ["dis","Finishing your antibiotics",0,"Adults in your community","When the doctor gives you antibiotics, do you take them until they are finished?","Have you ever taken antibiotics left over from someone else?","Stopping antibiotics early helps bacteria become resistant, so the medicine stops working.","how people use antibiotics","the risk of antibiotic resistance","adults in our community"],
+ ["dis","Going to the health centre",0,"Adults in your community","When you feel sick, where do you go first: the health centre, a private doctor, the pharmacy or a home remedy?","What stops you from going to the health centre?","Many people wait until an illness is serious before they see a doctor.","where adults go for health care","how early illness is treated","adults in our community"],
+ ["dis","Bush medicine and home remedies",0,"Adults of different ages","Do you use bush tea or other home remedies when you are sick?","Do you tell your doctor that you use them?","Many families use bush medicine alongside medicine from the doctor.","the use of home remedies","how people treat illness","adults in our community"],
+ ["dis","Men and prostate checks",0,"Men aged 40 and over","Have you ever had a prostate check?","What stops men from getting checked?","Many men avoid prostate checks until they have symptoms. Find a local statistic.","fear and embarrassment","prostate screening","men aged 40 and over in our community"],
+ ["env","Water from the tap",0,"Households in your area","Do you drink water straight from the tap?","How many days a week does your area get pipe-borne water?","Many households store water or buy bottled water because the supply is not regular.","household water supply","drinking water habits and safety","households in our community"],
+ ["env","Sprays in the garden",0,"Home gardeners and farmers","Do you use sprays such as pesticide or weedicide?","Do you wear gloves and a mask when you spray?","Sprays can harm the skin and lungs and can run off into nearby water.","pesticide and weedicide use","safety habits when spraying","gardeners and farmers in our community"],
+ ["mind","Caring for a sick or elderly relative",0,"Adults who care for a sick or elderly relative","How many hours a week do you spend caring for someone?","From 1 to 5, how tired or stressed do you feel?","People who care for others often neglect their own health.","caring for a sick or elderly relative","the caregiver's own health","caregivers in our community"],
+ ["mind","Older adults and loneliness",0,"Adults aged 60 and over","How many days a week do you talk to family or friends?","From 1 to 5, how lonely do you feel?","Living alone can affect both mood and physical health.","how often older adults see family and friends","their mood and health","adults aged 60 and over in our community"],
  ["mind","Social media and mood",0,"Students at our school","How many hours a day do you spend on social media?","After scrolling, do you usually feel better, the same or worse?","Most teens are online every day.","time on social media","mood","secondary school students"]
-].map((a,i)=>({id:i,cat:a[0],t:a[1],past:a[2],who:a[3],q:[a[4],a[5]],why:a[6],th:a[7],oc:a[8],gr:a[9]}));
+ ].map((a,i)=>({id:i,cat:a[0],t:a[1],past:a[2],who:a[3],q:[a[4],a[5]],why:a[6],th:a[7],oc:a[8],gr:a[9]}));
+const AD="Adults in your community",ad="adults in our community";
+const ALT={
+ "Sleep and schoolwork":{t:"Sleep and work",who:"Working adults in your community",q:["On a work night, what time do you usually fall asleep?","How often do you feel sleepy at work?"],oc:"their energy and focus at work",gr:"working adults in our community"},
+ "Phones in bed":{who:AD,oc:"sleep and next-day tiredness",gr:ad},
+ "Skipping breakfast":{who:"Working adults in your community",q:["How many days a week do you eat breakfast?","Before lunch, do you feel tired, hungry or unable to focus?"],oc:"energy and focus in the morning",gr:"working adults in our community"},
+ "Sweet drinks every day":{who:AD,q:["How many sweet drinks (soft drinks, juice boxes, sweet tea) do you have in a day?","Does anyone in your family have diabetes?"],gr:ad},
+ "Water on hot school days":{t:"Water for outdoor workers",who:"Outdoor workers such as vendors, construction workers and taxi drivers",q:["How many bottles of water do you drink on a work day?","How often do you get a headache or feel dizzy in the afternoon?"],oc:"headaches and tiredness at work",gr:"outdoor workers in our community"},
+ "Exercise outside of PE":{t:"Exercise after 30",who:"Adults aged 30 to 60",gr:"adults aged 30 to 60 in our community"},
+ "Earphones and hearing":{who:"Young adults and workers who wear earphones",gr:"young adults in our community"},
+ "Screens and tired eyes":{who:"Adults who work on a computer or phone",q:["How many hours a day are you on a screen, for work and for fun?","After screen time, do your eyes feel dry, tired or blurry?"],gr:"adults who work on screens"},
+ "Fried food at lunch":{who:"Working adults in your community",q:["Where does your lunch usually come from: home, a food place or a vendor?","How many times a week do you eat fried food?"],gr:"working adults in our community"},
+ "Vaping versus cigarettes":{who:"Young adults aged 18 to 30",gr:"young adults aged 18 to 30"},
+ "Drug use among secondary students":{t:"What parents know about teen drug use",who:"Parents of teenagers",q:["How often do you talk to your children about drugs?","Would you know the signs if your child was using drugs?"],th:"parents' knowledge of drugs",oc:"how often they talk to their children about drugs",gr:"parents of teenagers in our community"},
+ "Marijuana: how teens see it":{t:"Marijuana: how adults see it",who:"Adults of different ages",q:["Where do you learn most about marijuana: friends, social media or the news?","Do you think using marijuana is harmful?"],th:"age",oc:"how people see the risks of marijuana",gr:ad},
+ "Alcohol: the first taste":{who:AD,q:["At what age did you first taste alcohol, if ever?","How many days a week do you drink alcohol now?"],th:"the age of first drinking",oc:"drinking habits now",gr:ad},
+ "Energy drinks":{who:"Shift workers, drivers and young adults",q:["How many energy drinks do you drink in a week?","Why do you drink them: work, staying awake or taste?"],gr:"shift workers and drivers in our community"},
+ "Handwashing at school":{t:"Handwashing and street food",who:"People who buy food from vendors",q:["When you buy food from a vendor, do you see a place for them to wash their hands?","Do you wash your hands before you eat?"],oc:"stomach illness",gr:"people who buy street food in our community"},
+ "Noise at school":{t:"Noise where you live",who:"Residents near busy roads, bars or churches",q:["What noise do you hear most at night where you live?","Does noise stop you from sleeping?"],th:"neighbourhood noise",oc:"sleep and stress",gr:"residents of our community"},
+ "Litter and plastic at school":{t:"Litter, drains and flooding",who:"Residents of your area",q:["What does your household do with empty plastic bottles?","Do the drains on your street get blocked?"],oc:"blocked drains and flooding",gr:"residents of our community"},
+ "Exam stress":{t:"Stress at work",who:"Working adults in your community",q:["From 1 to 5, how stressed do you feel at work?","What do you do to cope with stress?"],th:"work stress",gr:"working adults in our community"},
+ "Stress and substance use":{who:AD,gr:ad},
+ "Social media and mood":{who:AD,gr:ad}};
+I.forEach(x=>{const a=ALT[x.t];x.alt=a?Object.assign({},x,a):null});
+let mode=store.get("mode","school");
+const V=x=>mode==="community"&&x.alt?x.alt:x;
 const C=Object.fromEntries(CATS.map(c=>[c.k,c]));
 const $=s=>document.querySelector(s);
-const store={get(k,d){try{const v=localStorage.getItem("sbapick-"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("sbapick-"+k,JSON.stringify(v))}catch(e){}}};
 
 /* wheel */
 const W=$("#wheel");let rot=0;
@@ -510,7 +548,7 @@ $("#spin").addEventListener("click",()=>{
  const target=360-(k*seg+seg/2);
  rot+=360*4+((target-rot%360)+360)%360;
  W.style.transform=`rotate(${rot}deg)`;
- const pool=I.filter(x=>x.cat===CATS[k].k),idea=pool[Math.floor(Math.random()*pool.length)];
+ const pool=I.filter(x=>x.cat===CATS[k].k),idea=V(pool[Math.floor(Math.random()*pool.length)]);
  const slow=matchMedia("(prefers-reduced-motion:reduce)").matches;
  $("#spinres").innerHTML="<b>Spinning…</b>";
  setTimeout(()=>{$("#spinres").innerHTML=`<small>${CATS[k].n}</small><b>${idea.t}</b><small>Ask: ${idea.q[0]}</small><div style="margin-top:10px"><button class="btn" data-go="${idea.id}" style="font-size:15px">See it in the idea bank</button></div>`},slow?50:2650);
@@ -544,26 +582,29 @@ function renderChips(){$("#chips").innerHTML=chipList.map(c=>`<button data-f="${
 function renderCards(){
  const list=I.filter(x=>filter==="all"||x.cat===filter||(filter==="past"&&x.past)||(filter==="saved"&&saved.has(x.id)));
  $("#count").textContent=filter==="saved"&&!list.length?"Nothing saved yet. Tap Save on the ideas you like.":`Showing ${list.length} idea${list.length===1?"":"s"}`;
- $("#cards").innerHTML=list.map(x=>`<article class="card" id="idea-${x.id}" style="--c:${C[x.cat].c}">
+ $("#cards").innerHTML=list.map(o=>{const x=V(o);return `<article class="card" id="idea-${x.id}" style="--c:${C[x.cat].c}">
   <div class="tag">${C[x.cat].n}${x.past?'<span class="past">Done before</span>':''}</div>
   <h3>${x.t}</h3>
   <p class="who"><b>Who to ask:</b> ${x.who}</p>
   <ul><li>${x.q[0]}</li><li>${x.q[1]}</li></ul>
   <p class="why">${x.why}</p>
-  <div class="row"><button class="btn" data-pick="${x.id}">Pick this</button><button class="btn2 star" data-save="${x.id}" aria-pressed="${saved.has(x.id)}">${saved.has(x.id)?"Saved":"Save"}</button></div></article>`).join("");
+  <div class="row"><button class="btn" data-pick="${x.id}">Pick this</button><button class="btn2 star" data-save="${x.id}" aria-pressed="${saved.has(x.id)}">${saved.has(x.id)?"Saved":"Save"}</button></div></article>`}).join("");
 }
+$("#mode").addEventListener("click",e=>{const b=e.target.closest("[data-mode]");if(!b)return;mode=b.dataset.mode;store.set("mode",mode);setMode()});
+function setMode(){document.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===mode));
+ if(!$("#b-thing").dataset.touched){$("#b-group").value=mode==="community"?"adults in our community":"Form 4 students at CUCSS";build&&build()}renderCards()}
 $("#chips").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(b)setFilter(b.dataset.f)});
 $("#cards").addEventListener("click",e=>{
  const s=e.target.closest("[data-save]");
  if(s){const id=+s.dataset.save;saved.has(id)?saved.delete(id):saved.add(id);store.set("saved",[...saved]);renderCards();return}
  const p=e.target.closest("[data-pick]");
- if(p){const x=I[+p.dataset.pick];$("#b-thing").value=x.th;$("#b-effect").value=x.oc;$("#b-group").value=x.gr;build();
+ if(p){const x=V(I[+p.dataset.pick]);$("#b-thing").value=x.th;$("#b-effect").value=x.oc;$("#b-group").value=x.gr;build();
   const t=$("#o-topic");t.value=x.t;
   if(!$("#o-who").value)$("#o-who").value=x.who;
   if(!$("#o-qs").value)$("#o-qs").value=x.q.join("\n")+"\n";
   saveForm();$("#question").scrollIntoView();}
 });
-renderChips();renderCards();
+renderChips();
 
 /* builder */
 const v=id=>$(id).value.trim()||"…";
@@ -572,7 +613,7 @@ function build(){
  $("#ps2").textContent=`To what extent does ${v("#b-thing")} affect ${v("#b-effect")} among ${v("#b-group")}?`;
  $("#aim").textContent=`The aim of this study is to determine the effect of ${v("#b-thing")} on ${v("#b-effect")} among ${v("#b-group")}.`;
 }
-["#b-thing","#b-effect","#b-group"].forEach(id=>$(id).addEventListener("input",build));build();
+["#b-thing","#b-effect","#b-group"].forEach(id=>$(id).addEventListener("input",()=>{$("#b-thing").dataset.touched=1;build()}));build();setMode();
 $("#useq").addEventListener("click",()=>{$("#o-ps").value=$("#ps1").textContent;$("#o-aim").value=$("#aim").textContent;saveForm();$("#outline").scrollIntoView();});
 
 /* step guide */
